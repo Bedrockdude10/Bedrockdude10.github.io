@@ -175,9 +175,9 @@ publications:
     authors: "**D. Rollo**"
     authors_cv: "**Rollo, D.**"
     venue: >-
-      International Conference on Medical Image Computing and
+      EMERGE Workshop, International Conference on Medical Image Computing and
       Computer-Assisted Intervention (MICCAI)
-    venue_short: MICCAI 2026
+    venue_short: MICCAI EMERGE 2026
     year: 2026
     status: Accepted · Poster
     status_cv: Accepted --- poster.
@@ -342,7 +342,7 @@ projects:
     research_rank: 3
     site_id: nucleus-segmentation
     title: Lightweight CNN Encoders for Nucleus Segmentation
-    tag: MICCAI 2026 · Poster
+    tag: MICCAI EMERGE 2026 · Poster
     tag_class: type-accepted
     dates: 2025–2026
     role_cv: Sole author · Northeastern University
@@ -404,7 +404,7 @@ projects:
       - {label: GitHub, href: "https://github.com/Bedrockdude10/BinaryCellSegmentation", external: true}
     research_bullets:
       - >-
-        Sole-authored a peer-reviewed paper accepted to MICCAI 2026: designed
+        Sole-authored a peer-reviewed paper accepted to the MICCAI 2026 EMERGE workshop: designed
         the study, ran every experiment, produced all figures, and wrote the
         analysis.
       - >-
