@@ -171,7 +171,8 @@ DEFAULTS = {
                  "course": None, "org_short": None},
     "honors": {"resume": False, "note": None, "title_short": None},
     "skills": {"resume": False, "resume_max": None,
-               "research": False, "research_max": None},
+               "research": False, "research_max": None,
+               "elevenlabs_hide": False},
 }
 MEDIA_DEFAULTS = {"position": None, "type": None, "html": None, "src": None,
                   "alt": None, "caption": None, "title": None, "videos": []}
@@ -276,7 +277,7 @@ def variant_context(data, variant):
         skills = data["research_skills"]
     elif variant == "elevenlabs":
         projects = data["elevenlabs_projects"]
-        skills = data["resume_skills"]
+        skills = [s for s in data["resume_skills"] if not s["elevenlabs_hide"]]
     else:
         projects = data["resume_projects"]
         skills = data["resume_skills"]

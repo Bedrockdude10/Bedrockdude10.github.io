@@ -1041,6 +1041,10 @@ experience:
         detector scoring 10/10 on ground-truth ball positions but 0/3 on real
         video to perception, not detector logic.
       - >-
+        Showed 25 fps positions give noise-dominated distance stats (~1 m jitter
+        → a standing player ‘running’ 112 km/h); gap-aware Savitzky–Golay
+        smoothing produced plausible full-half statistics.
+      - >-
         Trained an attention head on frozen V-JEPA 2.1 embeddings for
         multi-class soccer-footage tagging, running up to 4 concurrent GPU jobs
         on SLURM; sped up CUDA inference 2.4× with fp16 and GPU-side tiling.
@@ -1228,6 +1232,7 @@ skills:
             cross-validation methodology]
   - label: LLM & Agentic Systems
     resume: true
+    elevenlabs_hide: true
     resume_max: 6
     items: [Claude and OpenAI APIs, MCP servers, multi-agent orchestration,
             prompt engineering, RAG, SentenceTransformers, vector search,
