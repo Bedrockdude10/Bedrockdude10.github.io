@@ -948,7 +948,7 @@ projects:
     tag_class: type-product
     subtitle: >-
       AI-powered food recommendation platform using collaborative filtering
-      and cross-modal semantic retrieval over restaurant reviews via
+      and semantic retrieval over restaurant reviews via
       representation learning.
     tech: [Python, MongoDB Atlas Vector Search, Sentence Transformers,
            Collaborative Filtering, RAG Pipeline, AWS S3, React]
@@ -957,7 +957,7 @@ projects:
         items:
           - >-
             Hybrid recommendation engine: item-based collaborative filtering +
-            cross-modal semantic retrieval
+            semantic retrieval
           - >-
             Representation-learning retrieval pipeline with
             `{{ m.embeddings.model }}` embeddings ({{ m.embeddings.dims }}-dim)
@@ -1032,26 +1032,18 @@ experience:
     # Replaces `bullets` on the ElevenLabs-targeted resume only.
     elevenlabs_bullets:
       - >-
-        Built a regression-gated evaluation harness against SoccerTrack v2
-        ground truth (detection precision/recall, localization error, IDF1 and
-        ID switches, ±1 s event timing) that decided what shipped: OC-SORT
-        replaced greedy association (44% less track fragmentation, 79% longer
-        mean tracks) and tiled SAHI detection became the default.
+        Built a regression-gated evaluation harness on SoccerTrack v2 ground
+        truth that decided what shipped: OC-SORT over greedy association cut track fragmentation 44%
+        and lengthened mean tracks 79%.
       - >-
-        Traced a goal detector scoring 10/10 on ground-truth ball positions but
-        0/3 on real video to perception rather than detector logic, using a
-        goal-line diagnostic; redirected work to ball recall and calibration.
+        Raised ball recall from 0.12 to 0.54 by finding an
+        evaluation/production mismatch on a false-positive mask; traced a goal
+        detector scoring 10/10 on ground-truth ball positions but 0/3 on real
+        video to perception, not detector logic.
       - >-
-        Showed 25 fps position data yields noise-dominated distance stats
-        (~1 m jitter makes a standing player "run" 112 km/h); gap-aware
-        Savitzky–Golay smoothing gave plausible full-half statistics. Found an
-        evaluation/production mismatch on a false-positive mask; fixing it
-        raised ball recall from 0.12 to 0.54.
-      - >-
-        Trained an attention head over frozen V-JEPA 2.1 embeddings for
-        multi-class tagging of soccer footage; ran up to 4 concurrent GPU jobs
-        on SLURM with checkpoint/resume and MLflow; 2.4× CUDA inference
-        speedup (fp16, GPU-side tiling).
+        Trained an attention head on frozen V-JEPA 2.1 embeddings for
+        multi-class soccer-footage tagging, running up to 4 concurrent GPU jobs
+        on SLURM; sped up CUDA inference 2.4× with fp16 and GPU-side tiling.
 
   - org: Teradata
     site_order: 1
@@ -1090,8 +1082,8 @@ experience:
     bullets:
       - >-
         Lead ML architecture and engineering for a food recommendation platform:
-        hybrid item-based collaborative filtering plus cross-modal semantic
-        retrieval over restaurant reviews.
+        hybrid item-based collaborative filtering plus semantic retrieval over
+        restaurant reviews.
       - >-
         Built a representation-learning retrieval pipeline with
         {{ m.embeddings.dims }}-dimensional `{{ m.embeddings.model }}`
