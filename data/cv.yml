@@ -1037,8 +1037,9 @@ experience:
         and lengthened mean tracks 79%.
       - >-
         Raised ball recall from 0.12 to 0.54 by finding an
-        evaluation/production mismatch on a false-positive mask; separated
-        perception failures from goal-detector logic failures.
+        evaluation/production mismatch on a false-positive mask; showed missed
+        goals came from upstream ball tracking, not the goal detector, by
+        replaying it on ground-truth ball positions.
       - >-
         Showed ~1 m jitter in 25 fps positions made a standing player ‘run’
         112 km/h; gap-aware smoothing produced plausible full-half statistics.
