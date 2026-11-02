@@ -807,7 +807,7 @@ projects:
     stack_cv: Python, Claude API, MongoDB Atlas Vector Search, MCP
     subtitle: >-
       Multi-agent system for autonomous artist–venue matching with
-      production-grade orchestration, cross-modal semantic retrieval, memory
+      production-grade orchestration, semantic text retrieval, memory
       management, and safety guardrails.
     tech: [Python, Claude API, Go Backend, MongoDB Atlas Vector Search,
            Sentence Transformers, MCP Server, NeMo Guardrails, OpenTelemetry,
@@ -818,8 +818,8 @@ projects:
           - Coordinator pattern with bounded iterations prevents runaway agent loops
           - >-
             MongoDB Atlas Vector Search with `{{ m.embeddings.model }}`
-            embeddings ({{ m.embeddings.dims }}-dim) as a cross-modal
-            representation-learning layer for artist/venue retrieval by vibe
+            embeddings ({{ m.embeddings.dims }}-dim) as a text-embedding
+            retrieval layer for artist/venue retrieval by vibe
             and description
           - >-
             3-tier memory (conversation, working, preferences) enables
@@ -863,7 +863,7 @@ projects:
         calls against the Claude API, preventing runaway agent loops by
         construction.
       - >-
-        Implemented cross-modal semantic retrieval for artist/venue matching
+        Implemented semantic text retrieval for artist/venue matching
         over MongoDB Atlas Vector Search using `{{ m.embeddings.model }}`
         embeddings ({{ m.embeddings.dims }}-dim), with a 3-tier memory system
         (conversation, working, preferences) for context-aware multi-turn

@@ -385,7 +385,7 @@
             <h3>Booker</h3>
             <span class="project-type type-agentic">Agentic AI</span>
         </div>
-        <p class="project-subtitle">Multi-agent system for autonomous artist–venue matching with production-grade orchestration, cross-modal semantic retrieval, memory management, and safety guardrails.</p>
+        <p class="project-subtitle">Multi-agent system for autonomous artist–venue matching with production-grade orchestration, semantic text retrieval, memory management, and safety guardrails.</p>
 
         <div class="tech-grid">
             <span class="tech-tag">Python</span>
@@ -417,7 +417,7 @@
             <h4>Key Design Decisions</h4>
             <ul class="detail-list">
                 <li>Coordinator pattern with bounded iterations prevents runaway agent loops</li>
-                <li>MongoDB Atlas Vector Search with <code>all-mpnet-base-v2</code> embeddings (768-dim) as a cross-modal representation-learning layer for artist/venue retrieval by vibe and description</li>
+                <li>MongoDB Atlas Vector Search with <code>all-mpnet-base-v2</code> embeddings (768-dim) as a text-embedding retrieval layer for artist/venue retrieval by vibe and description</li>
                 <li>3-tier memory (conversation, working, preferences) enables context-aware multi-turn interactions</li>
                 <li>NeMo Guardrails enforce content safety and domain boundaries at inference time</li>
                 <li>Structured tool use with Claude API for reliable, typed agent-to-tool communication</li>
