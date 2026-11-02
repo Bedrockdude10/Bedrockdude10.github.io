@@ -33,6 +33,7 @@ compile cv     media/Danny_Rollo_CV.pdf
 compile resume media/Danny_Rollo_Resume.pdf
 if [ -n "$TARGETED" ]; then
     compile resume-research media/Danny_Rollo_Resume_Research.pdf
+    compile resume-elevenlabs media/Danny_Rollo_Resume_ElevenLabs.pdf
 fi
 
 echo "✓ done"

@@ -46,6 +46,11 @@ research_interests: >-
   imitation learning for robotic manipulation; audio and music signal
   processing; agentic LLM systems.
 
+# One-line version for the ElevenLabs-targeted resume (--targeted).
+research_interests_elevenlabs: >-
+  Audio ML; model evaluation and data quality; representation learning for
+  vision and video.
+
 # ════════════════════════════════════════════════════════════════════════════
 #  METRICS — each number lives exactly once.
 # ════════════════════════════════════════════════════════════════════════════
@@ -222,6 +227,7 @@ projects:
   - id: twotower
     site_order: 1
     cv_rank: 3
+    elevenlabs_rank: 3
     resume: true
     research_rank: 2
     title: Two-Tower Recommendation with Cold Start Ablation
@@ -338,6 +344,7 @@ projects:
   - id: nucleus
     site_order: 2
     cv_rank: 1
+    elevenlabs_rank: 1
     resume: true
     research_rank: 3
     site_id: nucleus-segmentation
@@ -869,6 +876,7 @@ projects:
   - id: mixmaster
     site_order: 9
     cv_rank: 9
+    elevenlabs_rank: 2
     title: Quantitative Mix & Mastering Analysis Toolkit
     tag: Audio Signal Processing
     tag_class: type-ml
@@ -1010,8 +1018,8 @@ experience:
         over the CPU-tile fp32 baseline, auto-detected across CUDA/MPS/CPU
         and parity-verified before shipping.
       - >-
-        Built submitit-managed SLURM training infrastructure under Explorer's
-        single-GPU-per-job cap: throttled job arrays with checkpoint/resume,
+        Built submitit-managed SLURM training infrastructure: throttled job
+        arrays with checkpoint/resume,
         node-throughput profiling that auto-excludes slow nodes
         ({{ m.pitchcut.v100_ips }} img/s V100 vs. {{ m.pitchcut.t4_ips }} T4,
         a {{ m.pitchcut.node_speedup }} gap), OAuth-storm-tuned retry/backoff,
@@ -1021,6 +1029,29 @@ experience:
         (Postgres/Supabase, row-level tenant isolation) and an agent-driven
         back office (Claude Code skills) automating registration, roster,
         and content drafting with human-in-the-loop approval.
+    # Replaces `bullets` on the ElevenLabs-targeted resume only.
+    elevenlabs_bullets:
+      - >-
+        Built a regression-gated evaluation harness against SoccerTrack v2
+        ground truth (detection precision/recall, localization error, IDF1 and
+        ID switches, ±1 s event timing) that decided what shipped: OC-SORT
+        replaced greedy association (44% less track fragmentation, 79% longer
+        mean tracks) and tiled SAHI detection became the default.
+      - >-
+        Traced a goal detector scoring 10/10 on ground-truth ball positions but
+        0/3 on real video to perception rather than detector logic, using a
+        goal-line diagnostic; redirected work to ball recall and calibration.
+      - >-
+        Showed 25 fps position data yields noise-dominated distance stats
+        (~1 m jitter makes a standing player "run" 112 km/h); gap-aware
+        Savitzky–Golay smoothing gave plausible full-half statistics. Found an
+        evaluation/production mismatch on a false-positive mask; fixing it
+        raised ball recall from 0.12 to 0.54.
+      - >-
+        Trained an attention head over frozen V-JEPA 2.1 embeddings for
+        multi-class tagging of soccer footage; ran up to 4 concurrent GPU jobs
+        on SLURM with checkpoint/resume and MLflow; 2.4× CUDA inference
+        speedup (fp16, GPU-side tiling).
 
   - org: Teradata
     site_order: 1
@@ -1103,6 +1134,7 @@ experience:
   # Three successive roles at Generate, listed as a progression.
   - org: Generate Product Development
     title: Project Lead, Technical Lead, Software Engineer
+    elevenlabs_hide: true
     location: Boston, MA
     date: Jan 2023 – May 2025
     resume: true

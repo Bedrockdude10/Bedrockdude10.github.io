@@ -2,22 +2,25 @@
    Controlled by `resume: true` flags in data/cv.yml. Bullets are truncated
    to keep this to a single page. #>
 <% set fontsize = '10pt' %>
-<% set margin = '0.45in' %>
-<% set section_before = '0.55em' %>
-<% set section_after = '0.3em' %>
+<% set margin = '0.36in' if variant == 'elevenlabs' else '0.45in' %>
+<% set section_before = '0.4em' if variant == 'elevenlabs' else '0.55em' %>
+<% set section_after = '0.2em' if variant == 'elevenlabs' else '0.3em' %>
 <% set show_footer = false %>
 <% set doc_name = 'Resume' %>
 <% include '_preamble.tex.j2' %>
 
 % Tighter than the CV so this stays on one page.
 \setlist[itemize]{leftmargin=1.1em,itemsep=0pt,topsep=0pt,parsep=0pt}
-\linespread{0.93}
+\linespread{<< 0.9 if variant == "elevenlabs" else 0.93 >>}
 \setlength{\parskip}{0pt}
 
 \begin{document}
 \small
 
 <% include '_header.tex.j2' %>
+<% if variant == 'elevenlabs' %>
+\noindent{}\textit{Research interests:} << research_interests_elevenlabs | tex >>\par
+<% endif %>
 
 % ══════════════ EDUCATION ══════════════
 \section{Education}
@@ -61,10 +64,15 @@
 
 % ══════════════ EXPERIENCE ══════════════
 \section{Experience}
-<% for e in resume_experience %>
+<% for e in resume_experience if not (variant == 'elevenlabs' and e.elevenlabs_hide) %>
 \entry{<< (e.org_cv | default(e.org, true)) | tex >> --- << e.title | tex >>}{<< e.date | tex >>}
 \begin{itemize}
-<% for b in (e.roles[0].bullets if e.roles else e.bullets)[:2] %>
+<% if variant == 'elevenlabs' and e.elevenlabs_bullets %>
+<% set e_bullets = e.elevenlabs_bullets %>
+<% else %>
+<% set e_bullets = (e.roles[0].bullets if e.roles else e.bullets)[:(1 if variant == 'elevenlabs' else 2)] %>
+<% endif %>
+<% for b in e_bullets %>
     \item << b | md >>
 <% endfor %>
 \end{itemize}
@@ -74,7 +82,7 @@
 <% endfor %>
 
 <# Teaching collapses to one line here; the CV gives it its own section. #>
-<% for t in teaching if t.resume %>
+<% for t in teaching if t.resume and variant != 'elevenlabs' %>
 \vspace{0.25em}
 \entry{<< t.org | tex >> --- << t.title | tex >>}{<< t.date | tex >>}
 \noindent{}<< t.course | tex >> \textperiodcentered{} << t.bullets[0] | md >>\par

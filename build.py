@@ -160,10 +160,12 @@ DEFAULTS = {
                  "links": [], "title_cv": None, "dates": None, "role_cv": None,
                  "stack_cv": None, "cv_bullets": [], "resume": False,
                  "cv_rank": None, "subtitle": None,
-                 "research_rank": None, "research_bullets": []},
+                 "research_rank": None, "research_bullets": [],
+                 "elevenlabs_rank": None},
     "experience": {"title_short": None, "org_cv": None, "site_summary": None,
                    "date_short": None, "location": None, "resume": False,
-                   "bullets": [], "roles": [], "org_short": None},
+                   "bullets": [], "roles": [], "org_short": None,
+                   "elevenlabs_bullets": [], "elevenlabs_hide": False},
     "teaching": {"title_short": None, "org_cv": None, "site_summary": None,
                  "date_short": None, "resume": False, "bullets": [],
                  "course": None, "org_short": None},
@@ -210,6 +212,10 @@ def load():
     data["research_projects"] = sorted(
         [p for p in data["projects"] if p.get("research_rank")],
         key=lambda p: p["research_rank"],
+    )
+    data["elevenlabs_projects"] = sorted(
+        [p for p in data["projects"] if p.get("elevenlabs_rank")],
+        key=lambda p: p["elevenlabs_rank"],
     )
     data["research_skills"] = [s for s in data["skills"] if s.get("research")]
     data["resume_experience"] = [e for e in data["experience"] if e.get("resume")]
@@ -259,6 +265,7 @@ TARGETS = [
 # Not committed, not linked from the site. Generate it, send it, forget it.
 TARGETED = [
     ("resume.tex.j2", "resume-research.tex", "tex", {"variant": "research"}),
+    ("resume.tex.j2", "resume-elevenlabs.tex", "tex", {"variant": "elevenlabs"}),
 ]
 
 
@@ -267,6 +274,9 @@ def variant_context(data, variant):
     if variant == "research":
         projects = data["research_projects"]
         skills = data["research_skills"]
+    elif variant == "elevenlabs":
+        projects = data["elevenlabs_projects"]
+        skills = data["resume_skills"]
     else:
         projects = data["resume_projects"]
         skills = data["resume_skills"]
@@ -286,7 +296,7 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="fail if any target is stale instead of writing")
     ap.add_argument("--targeted", action="store_true",
-                    help="also render the research-targeted resume (not committed)")
+                    help="also render the targeted resumes (not committed)")
     args = ap.parse_args()
 
     data = load()

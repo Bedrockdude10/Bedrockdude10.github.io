@@ -9,4 +9,6 @@ resume.tex
 
 # Disposable per-application resume (./build.sh --targeted)
 resume-research.tex
+resume-elevenlabs.tex
 media/Danny_Rollo_Resume_Research.pdf
+media/Danny_Rollo_Resume_ElevenLabs.pdf
