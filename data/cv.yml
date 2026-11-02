@@ -1037,9 +1037,8 @@ experience:
         and lengthened mean tracks 79%.
       - >-
         Raised ball recall from 0.12 to 0.54 by finding an
-        evaluation/production mismatch on a false-positive mask; diagnosed why a
-        goal detector scoring 10/10 on ground-truth ball positions scored 0/3
-        on real video: perception, not detector logic.
+        evaluation/production mismatch on a false-positive mask; separated
+        perception failures from goal-detector logic failures.
       - >-
         Showed ~1 m jitter in 25 fps positions made a standing player ‘run’
         112 km/h; gap-aware smoothing produced plausible full-half statistics.
