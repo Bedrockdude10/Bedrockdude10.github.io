@@ -176,7 +176,7 @@ education:
 # ════════════════════════════════════════════════════════════════════════════
 publications:
   - id: nucleus
-    title: Lightweight CNN Encoders for Nucleus Segmentation
+    title: "When Simple Wins: Lightweight CNN Encoders for Resource-Constrained Nucleus Segmentation"
     authors: "**D. Rollo**"
     authors_cv: "**Rollo, D.**"
     venue: >-
@@ -348,7 +348,7 @@ projects:
     resume: true
     research_rank: 3
     site_id: nucleus-segmentation
-    title: Lightweight CNN Encoders for Nucleus Segmentation
+    title: "When Simple Wins: Lightweight CNN Encoders for Resource-Constrained Nucleus Segmentation"
     tag: MICCAI EMERGE 2026 · Poster
     tag_class: type-accepted
     dates: 2025–2026
