@@ -1266,3 +1266,8 @@ band:
   role: Guitarist and songwriter
   url: https://www.instagram.com/musicfarm_/
   url_short: instagram.com/musicfarm_
+  songs:
+    - title: Change the Voicemail
+      url: https://open.spotify.com/track/6TefqwxuZfoMQ6INaAqOCY
+    - title: Cloudy Day
+      url: https://open.spotify.com/track/2EuUgw2OKxj9VZAGNQSxki

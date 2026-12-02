@@ -147,7 +147,8 @@
 \begin{itemize}[leftmargin=0em,label={}]
     \item \textbf{Languages:} << languages | tex >>
     \item \textbf{Activities:} << activities | tex >>
-    \item \textbf{Music:} << band.role | tex >>, << band.name | tex >> --- \href{<< band.url >>}{<< band.url_short | tex >>}
+    \item \textbf{Music:} << band.role | tex >>, << band.name | tex >> --- \href{<< band.url >>}{<< band.url_short | tex >>}\\
+          Listen on Spotify: <% for song in band.songs %>\href{<< song.url >>}{``<< song.title | tex >>''}<% if not loop.last %> \textperiodcentered\ <% endif %><% endfor %>
 \end{itemize}
 
 \vspace{1em}
