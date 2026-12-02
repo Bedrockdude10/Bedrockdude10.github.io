@@ -1258,4 +1258,11 @@ languages: Latin (limited working); English (native).
 activities: >-
   Generate Product Development (Northeastern student-run product studio);
   captain, Northeastern FC (BSSL) and intramural soccer; guitarist and
-  songwriter, Northeastern Jazz Combo and Music Farm.
+  songwriter, Northeastern Jazz Combo.
+
+# CV only: the band gets its own linked line under Languages & Activities.
+band:
+  name: Music Farm
+  role: Guitarist and songwriter
+  url: https://www.instagram.com/musicfarm_/
+  url_short: instagram.com/musicfarm_
